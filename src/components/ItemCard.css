@@ -1,0 +1,36 @@
+.card {
+  width: 323px;
+  position: relative;
+}
+
+.card__title {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 1;
+  background-color: white;
+  padding: 5px 5px;
+  border-radius: 10px;
+}
+
+.card__image {
+  width: 100%;
+  border-radius: 20px;
+  border: 1px solid #000;
+}
+
+.card__button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.card__image {
+  display: block;
+  box-sizing: border-box;
+}

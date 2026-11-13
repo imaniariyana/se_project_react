@@ -1,0 +1,37 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0;
+}
+
+.header__left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header__date-and-location {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: bold;
+}
+
+.header__logo {
+  width: 89px;
+  height: 40px;
+}
+
+.header__button {
+  font-size: 20px;
+  line-height: 24px;
+  border: none;
+  background-color: transparent;
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 20px;
+}

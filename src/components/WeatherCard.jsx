@@ -1,6 +1,8 @@
+import "./WeatherCard.css";
+
 function WeatherCard({ temperature }) {
   return (
-    <p>
+    <p className="weather-card">
       {typeof temperature === "number"
         ? `${Math.round(temperature)}°F`
         : "--°F"}
