@@ -12,7 +12,8 @@ function Header({ city, onAddClick }) {
       <div className="header__left">
         <img className="header__logo" src={Logo} alt="wtwr" />
         <p className="header__date-and-location">
-          {currentDate}, {city}
+          {currentDate}
+          {city && `, ${city}`}
         </p>
       </div>
       <div className="header__right">

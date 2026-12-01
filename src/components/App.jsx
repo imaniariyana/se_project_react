@@ -23,11 +23,11 @@ function App() {
   const temperature = weatherData?.main?.temp;
 
   const weatherCondition =
-    typeof temperature === "number" ? getWeatherCondition(temperature) : null;
+  typeof temperature === "number" ? getWeatherCondition(temperature) : null;
 
-  const filteredClothingItems = clothingItems.filter((item) => {
-    return item.weather.toLowerCase() === weatherCondition?.toLowerCase();
-  });
+const filteredClothingItems = weatherCondition
+  ? defaultClothingItems.filter((item) => item.weather === weatherCondition)
+  : defaultClothingItems;
 
   function handleAddClick() {
     setActiveModal("add-garment");

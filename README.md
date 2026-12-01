@@ -1,8 +1,28 @@
-# React + Vite
+# WTWR (What to Wear?)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+WTWR (What to Wear?) is a React-based weather and clothing application...
 
-Currently, two official plugins are available:
+## About the Project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The app connects to the OpenWeather API...
+
+## Functionality
+
+- Displays the current date and location.
+- Retrieves current weather data...
+- Displays the current temperature.
+
+## Technologies
+
+- React
+- JavaScript
+- JSX
+- CSS
+- Vite
+- OpenWeather API
+- Git
+- GitHub
+
+## Deployment
+
+[Live Demo](https://imaniariyana.github.io/se_project_react/)
