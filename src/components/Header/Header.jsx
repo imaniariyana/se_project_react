@@ -1,5 +1,5 @@
-import Logo from "../assets/wtwr.svg";
-import Avatar from "../assets/avatar.svg";
+import Logo from "../../assets/wtwr.svg";
+import Avatar from "../../assets/avatar.svg";
 import "./Header.css";
 
 function Header({ city, onAddClick }) {

@@ -1,5 +1,5 @@
-import WeatherCard from "./WeatherCard.jsx";
-import ItemCard from "./ItemCard.jsx";
+import WeatherCard from "../WeatherCard/WeatherCard.jsx";
+import ItemCard from "../ItemCard/ItemCard.jsx";
 import "./Main.css";
 
 function Main({ temperature, clothingItems, onCardClick }) {
