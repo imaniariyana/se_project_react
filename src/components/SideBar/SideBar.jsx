@@ -1,15 +1,11 @@
-import Avatar from "../../assets/avatar.svg";
+import Avatar from "../../assets/Avatar.svg";
 
 function SideBar() {
   return (
     <section className="profile__info">
       <h1 className="profile__name">Terrence Tedegne</h1>
 
-      <img
-        className="profile__avatar"
-        src={Avatar}
-        alt="Terrence Tedegne"
-      />
+      <img className="profile__avatar" src={Avatar} alt="Terrence Tedegne" />
     </section>
   );
 }

@@ -107,8 +107,7 @@ function App() {
 
     function handleEscape(event) {
       if (event.key === "Escape") {
-        setActiveModal("");
-        setSelectedCard(null);
+        handleCloseModal();
       }
     }
 

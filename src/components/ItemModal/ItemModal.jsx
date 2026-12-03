@@ -24,9 +24,14 @@ function ItemModal({ card, isOpen, onClose, onDelete }) {
   }
 
   function handleConfirmDelete() {
-    onDelete(card.id);
-    setIsConfirmingDelete(false);
-    onClose();
+    onDelete(card.id)
+      .then(() => {
+        setIsConfirmingDelete(false);
+        onClose();
+      })
+      .catch((error) => {
+        console.error(error);
+      });
   }
 
   return (

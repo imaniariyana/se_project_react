@@ -1,8 +1,6 @@
 import ItemCard from "../ItemCard/ItemCard.jsx";
 
 function ClothesSection({ clothingItems, onCardClick, onAddClick }) {
-  console.log("Profile clothing items:", clothingItems);
-
   return (
     <section className="profile__clothes">
       <div className="profile__header">

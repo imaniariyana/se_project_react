@@ -1,13 +1,12 @@
+
 const baseUrl = "http://localhost:3001";
 
-function getItems() {
-  return fetch(`${baseUrl}/items`).then((res) => {
-    if (res.ok) {
-      return res.json();
-    }
+function checkResponse(res) {
+  return res.ok ? res.json() : Promise.reject(`Error: ${res.status}`);
+}
 
-    throw new Error(`Error: ${res.status}`);
-  });
+function getItems() {
+  return fetch(`${baseUrl}/items`).then(checkResponse);
 }
 
 function createItem(item) {
@@ -17,25 +16,13 @@ function createItem(item) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(item),
-  }).then((res) => {
-    if (res.ok) {
-      return res.json();
-    }
-
-    throw new Error(`Error: ${res.status}`);
-  });
+  }).then(checkResponse);
 }
 
 function deleteItem(itemId) {
   return fetch(`${baseUrl}/items/${itemId}`, {
     method: "DELETE",
-  }).then((res) => {
-    if (res.ok) {
-      return res.json();
-    }
-
-    throw new Error(`Error: ${res.status}`);
-  });
+  }).then(checkResponse);
 }
 
-export { getItems, createItem, deleteItem };
+export { getItems, createItem, deleteItem, checkResponse };

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Logo from "../../assets/wtwr.svg";
-import Avatar from "../../assets/avatar.svg";
+import Avatar from "../../assets/Avatar.svg";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch.jsx";
 import "./Header.css";
 
