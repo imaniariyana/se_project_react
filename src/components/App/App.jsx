@@ -1,7 +1,6 @@
 import Header from "../Header/Header.jsx";
 import Main from "../Main/Main.jsx";
 import Footer from "../Footer/Footer.jsx";
-import ModalWithForm from "../ModalWithForm/ModalWithForm.jsx";
 import ItemModal from "../ItemModal/ItemModal.jsx";
 import { useState, useEffect } from "react";
 import { getWeatherData, getWeatherCondition } from "../../utils/weatherApi.js";
@@ -9,6 +8,7 @@ import { getItems, createItem, deleteItem } from "../../utils/api.js";
 import CurrentTemperatureUnitContext from "../../contexts/CurrentTemperatureUnitContext.js";
 import { Routes, Route } from "react-router-dom";
 import Profile from "../Profile/Profile.jsx";
+import AddItemModal from "../AddItemModal/AddItemModal.jsx";
 import "./App.css";
 
 function App() {
@@ -163,59 +163,17 @@ function App() {
           />
         </Routes>
 
-        <ModalWithForm
-          title="New garment"
-          name="add-garment"
-          buttonText="Add garment"
+        <AddItemModal
           isOpen={activeModal === "add-garment"}
-          onClose={handleCloseModal}
-          onSubmit={handleAddGarment}
-        >
-          <label className="modal__label">
-            Name
-            <input
-              className="modal__input"
-              type="text"
-              name="name"
-              placeholder="Name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              required
-            />
-          </label>
-
-          <label className="modal__label">
-            Image
-            <input
-              className="modal__input"
-              type="url"
-              name="link"
-              placeholder="Image URL"
-              value={link}
-              onChange={(event) => setLink(event.target.value)}
-              required
-            />
-          </label>
-
-          <fieldset className="modal__fieldset">
-            <legend className="modal__legend">Select the weather type:</legend>
-
-            {["hot", "warm", "cold"].map((weatherOption) => (
-              <label className="modal__radio-label" key={weatherOption}>
-                <input
-                  type="radio"
-                  name="weather"
-                  value={weatherOption}
-                  checked={weather === weatherOption}
-                  onChange={(event) => setWeather(event.target.value)}
-                  required
-                />
-
-                {weatherOption.charAt(0).toUpperCase() + weatherOption.slice(1)}
-              </label>
-            ))}
-          </fieldset>
-        </ModalWithForm>
+          onCloseModal={handleCloseModal}
+          onAddItem={handleAddGarment}
+          name={name}
+          link={link}
+          weather={weather}
+          setName={setName}
+          setLink={setLink}
+          setWeather={setWeather}
+        />
 
         <ItemModal
           isOpen={activeModal === "preview"}
