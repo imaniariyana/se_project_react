@@ -1,5 +1,7 @@
+import { Link } from "react-router-dom";
 import Logo from "../../assets/wtwr.svg";
 import Avatar from "../../assets/avatar.svg";
+import ToggleSwitch from "../ToggleSwitch/ToggleSwitch.jsx";
 import "./Header.css";
 
 function Header({ city, onAddClick }) {
@@ -7,21 +9,32 @@ function Header({ city, onAddClick }) {
     month: "long",
     day: "numeric",
   });
+
   return (
     <header className="header">
       <div className="header__left">
-        <img className="header__logo" src={Logo} alt="wtwr" />
+        <Link to="/" className="header__logo-link">
+          <img className="header__logo" src={Logo} alt="wtwr" />
+        </Link>
+
         <p className="header__date-and-location">
           {currentDate}
           {city && `, ${city}`}
         </p>
       </div>
+
       <div className="header__right">
+        <ToggleSwitch />
+
         <button onClick={onAddClick} className="header__button">
           + Add Clothes
         </button>
-        <p>Terrence Tedegne</p>
-        <img className="header__avatar" src={Avatar} alt="Terrence Tedegne" />
+
+        <Link to="/profile" className="header__profile-link">
+          <p>Terrence Tedegne</p>
+
+          <img className="header__avatar" src={Avatar} alt="Terrence Tedegne" />
+        </Link>
       </div>
     </header>
   );

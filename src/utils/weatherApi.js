@@ -9,6 +9,13 @@ function getWeatherData() {
     }
 
     throw new Error(`Error: ${res.status}`);
+  }).then((data) => {
+    data.temperature = {
+      F: data.main.temp,
+      C: Math.round((data.main.temp - 32) * 5 / 9),
+    };
+
+    return data;
   });
 }
 

@@ -1,11 +1,19 @@
+import { useContext } from "react";
+import CurrentTemperatureUnitContext from "../../contexts/CurrentTemperatureUnitContext.js";
 import "./WeatherCard.css";
 
-function WeatherCard({ temperature }) {
+function WeatherCard({ weatherData }) {
+  const { currentTemperatureUnit } = useContext(
+    CurrentTemperatureUnitContext
+  );
+
+  const temperature = weatherData?.temperature?.[currentTemperatureUnit];
+
   return (
     <p className="weather-card">
       {typeof temperature === "number"
-        ? `${Math.round(temperature)}°F`
-        : "--°F"}
+        ? `${temperature}°${currentTemperatureUnit}`
+        : `--°${currentTemperatureUnit}`}
     </p>
   );
 }

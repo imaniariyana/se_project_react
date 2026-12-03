@@ -28,6 +28,7 @@
 }
 
 .item-modal__info {
+  position: relative;
   padding: 20px 32px 32px;
 }
 
@@ -44,6 +45,76 @@
   line-height: 20px;
 }
 
+.item-modal__delete {
+  position: absolute;
+  top: 20px;
+  right: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #ff4d00;
+  font-size: 16px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.item-modal__delete:hover {
+  opacity: 0.7;
+}
+
+.item-modal__content_confirmation {
+  width: 670px;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-modal__confirmation {
+  width: 100%;
+  padding: 70px 60px 60px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.item-modal__confirmation-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.item-modal__confirmation-text {
+  margin: 0 0 28px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.item-modal__confirm-delete,
+.item-modal__cancel {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.item-modal__confirm-delete {
+  margin-bottom: 20px;
+  color: #ff4d00;
+}
+
+.item-modal__cancel {
+  color: #000;
+}
+
+.item-modal__confirm-delete:hover,
+.item-modal__cancel:hover {
+  opacity: 0.7;
+}
+
 @media screen and (max-width: 600px) {
   .item-modal__image {
     height: auto;
@@ -52,5 +123,17 @@
 
   .item-modal__info {
     padding: 16px 20px 24px;
+  }
+
+  .item-modal__delete {
+    right: 20px;
+  }
+
+  .item-modal__content_confirmation {
+    min-height: 260px;
+  }
+
+  .item-modal__confirmation {
+    padding: 60px 30px 40px;
   }
 }

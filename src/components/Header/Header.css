@@ -35,3 +35,8 @@
   gap: 16px;
   font-size: 20px;
 }
+
+.header__profile-link {
+  color: #000;
+  text-decoration: none;
+}
