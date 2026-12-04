@@ -39,4 +39,6 @@
 .header__profile-link {
   color: #000;
   text-decoration: none;
+  display: flex;
+gap: 8px;
 }

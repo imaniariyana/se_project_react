@@ -18,9 +18,6 @@ function App() {
   const [clothingItems, setClothingItems] = useState([]);
   const [currentTemperatureUnit, setCurrentTemperatureUnit] = useState("F");
 
-  const [name, setName] = useState("");
-  const [link, setLink] = useState("");
-  const [weather, setWeather] = useState("");
   const [apiError, setApiError] = useState("");
 
   function handleToggleSwitchChange() {
@@ -64,32 +61,30 @@ function App() {
   }
 
   function handleDeleteItem(id) {
-    deleteItem(id)
+    return deleteItem(id)
       .then(() => {
         setClothingItems((previousItems) =>
-          previousItems.filter((item) => item.id !== id),
+          previousItems.filter((item) => item._id !== id),
         );
       })
       .catch((error) => {
         console.error(error);
+        throw error;
       });
   }
 
   function handleCloseModal() {
     setActiveModal("");
-    setName("");
-    setLink("");
-    setWeather("");
     setSelectedCard(null);
   }
 
-  function handleAddGarment(event) {
+  function handleAddGarment(event, values) {
     event.preventDefault();
 
     const newGarment = {
-      name: name.trim(),
-      link: link.trim(),
-      weather,
+      name: values.name.trim(),
+      link: values.link.trim(),
+      weather: values.weather,
     };
 
     createItem(newGarment)
@@ -166,12 +161,6 @@ function App() {
           isOpen={activeModal === "add-garment"}
           onCloseModal={handleCloseModal}
           onAddItem={handleAddGarment}
-          name={name}
-          link={link}
-          weather={weather}
-          setName={setName}
-          setLink={setLink}
-          setWeather={setWeather}
         />
 
         <ItemModal

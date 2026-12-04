@@ -1,8 +1,8 @@
 .toggle-switch {
   position: relative;
   display: inline-block;
-  width: 58px;
-  height: 28px;
+  width: 72px;
+  height: 36px;
 }
 
 .toggle-switch input {
@@ -16,23 +16,55 @@
   cursor: pointer;
   inset: 0;
   background-color: #fff;
-  border: 2px solid #000;
-  border-radius: 20px;
+  border: 2px solid #858585;
+  border-radius: 30px;
   transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
 }
 
 .toggle-switch__slider::before {
   content: "";
   position: absolute;
-  width: 22px;
-  height: 22px;
-  left: 2px;
-  top: 1px;
+  width: 32px;
+  height: 32px;
+  left: 0;
+  top: 0;
   background-color: #000;
   border-radius: 50%;
   transition: 0.2s;
 }
 
 .toggle-switch input:checked + .toggle-switch__slider::before {
-  transform: translateX(28px);
+  transform: translateX(36px);
+}
+
+.toggle-switch__label {
+  position: relative;
+  z-index: 1;
+  font-size: 20px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.toggle-switch__label_f {
+  color: #fff;
+}
+
+.toggle-switch__label_c {
+  color: #858585;
+}
+
+.toggle-switch input:checked + .toggle-switch__slider .toggle-switch__label_f {
+  color: #858585;
+}
+
+.toggle-switch input:checked + .toggle-switch__slider .toggle-switch__label_c {
+  color: #fff;
+}
+
+.toggle-switch input:focus-visible + .toggle-switch__slider {
+  outline: 2px solid #000;
+  outline-offset: 3px;
 }

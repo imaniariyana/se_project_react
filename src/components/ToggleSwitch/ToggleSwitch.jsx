@@ -13,8 +13,17 @@ function ToggleSwitch() {
         type="checkbox"
         checked={currentTemperatureUnit === "C"}
         onChange={handleToggleSwitchChange}
+        aria-label="Toggle temperature unit"
       />
-      <span className="toggle-switch__slider"></span>
+
+      <span className="toggle-switch__slider">
+        <span className="toggle-switch__label toggle-switch__label_f">
+          F
+        </span>
+        <span className="toggle-switch__label toggle-switch__label_c">
+          C
+        </span>
+      </span>
     </label>
   );
 }
